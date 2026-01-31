@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ริมโขง Market | ชุมชนริมโขง</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+body{
+    font-family:'Kanit',sans-serif;
+    background:#FAE9CF;
+}
+
+/* HEADER */
+header{
+    background:#EEAC59;
+    padding:15px;
+    border-bottom:3px solid #E08532;
+    text-align:center;
+}
+header h1{
+    color:#722D0E;
+}
+nav{
+    margin-top:10px;
+}
+nav a{
+    margin:0 10px;
+    text-decoration:none;
+    color:#722D0E;
+    font-weight:bold;
+}
+nav a:hover{
+    color:#A24817;
+}
+
+/* CONTENT */
+.container{
+    max-width:1100px;
+    margin:40px auto;
+    padding:0 20px;
+}
+
+/* STORY */
+.story{
+    background:#FFF7EE;
+    border:3px solid #E08532;
+    border-radius:20px;
+    padding:30px;
+    margin-bottom:40px;
+    box-shadow:0 5px 10px rgba(100,80,50,0.2);
+}
+.story h2{
+    color:#722D0E;
+    margin-bottom:15px;
+}
+.story h3{
+    color:#993d13;
+    margin-bottom:11px;
+}
+.story p{
+    color:#A24817;
+    line-height:1.8;
+    font-size:17px;
+}
+/* TOURISM */
+.tourism{
+    margin-top:50px;
+}
+
+.places{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:30px;
+}
+
+.place{
+    background:#FFF7EE;
+    border:3px solid #E08532;
+    border-radius:20px;
+    padding:15px;
+    text-align:center;
+    box-shadow:0 5px 10px rgba(100,80,50,0.2);
+}
+
+.place img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+.place h3{
+    color:#722D0E;
+    margin:12px 0 8px;
+}
+
+.place p{
+    color:#A24817;
+    font-size:15px;
+    line-height:1.6;
+}
+
+.map-btn{
+    display:inline-block;
+    margin-top:12px;
+    padding:8px 18px;
+    background:#EEAC59;
+    color:#722D0E;
+    text-decoration:none;
+    border-radius:20px;
+    font-weight:bold;
+    border:2px solid #E08532;
+    transition:0.3s;
+}
+
+.map-btn:hover{
+    background:#D27C25;
+    color:#fff;
+}
+
+/* PRODUCTS */
+.section-title{
+    text-align:center;
+    color:#722D0E;
+    margin-bottom:30px;
+}
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+.product{
+    background:#FFF7EE;
+    border:3px solid #E08532;
+    border-radius:20px;
+    padding:15px;
+    text-align:center;
+    box-shadow:0 5px 10px rgba(100,80,50,0.2);
+}
+.product img{
+    width:100%;
+    height:170px;
+    object-fit:cover;
+    border-radius:15px;
+}
+.product h3{
+    color:#722D0E;
+    margin:10px 0;
+}
+.product p{
+    color:#A24817;
+    font-size:15px;
+}
+.user-info{
+    position:absolute;
+    top:18px;
+    left:30px;
+    font-size:18px;
+    color:#722D0E;
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.user-info i{
+    font-size:20px;
+}
+
+/* FOOTER */
+footer{
+    background:#EEAC59;
+    margin-top:50px;
+    padding:20px;
+    text-align:center;
+    color:#722D0E;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌿 ชุมชนริมโขง</h1>
+    <nav>
+        <a href="home.html">หน้าแรก</a> |
+        <a href="community.html">ชุมชนริมโขง</a> |
+        <a href="products.html">สินค้า</a>
+    </nav>
+</header>
+
+<section class="container">
+
+    <!-- เรื่องราว -->
+    <div class="story">
+        <h2>📖 เรื่องราวของชุมชนริมโขง</h2>
+        <p>
+            ชุมชนริมฝั่งแม่น้ำโขงเป็นชุมชนที่มีวิถีชีวิตผูกพันกับสายน้ำมาอย่างยาวนาน  
+            ชาวบ้านประกอบอาชีพประมงพื้นบ้าน เกษตรกรรม และแปรรูปอาหารจากทรัพยากรท้องถิ่น  
+            โดยยึดหลักความพอเพียง ความสามัคคี และการอนุรักษ์ภูมิปัญญาดั้งเดิมชุมชนริมฝั่งโขงบ้านนาสีดา 
+            เป็นชุมชนที่มีวิถีชีวิตผูกพันกับแม่น้ำโขง มีบรรยากาศเงียบสงบและเป็นธรรมชาติ 
+            โดดเด่นด้วยวิถีการเกษตร เช่น การปลูกกะหล่ำปลี และมีความสัมพันธ์แน่นแฟ้นระหว่างสองฝั่งไทย-ลาว เป็นแหล่งท่องเที่ยวเชิงวิถีชุมชนที่เงียบสงบและเป็นมิตร 
+        </p>  
+           <h3>ข้อมูลเด่นของชุมชนบ้านนาสีดา ******</h3>
+            <p>ที่ตั้ง: ตำบลชานุมาน อำเภอชานุมาน จังหวัดอำนาจเจริญ (ริมแม่น้ำโขง)</p>
+            <p>บรรยากาศ: เน้นการท่องเที่ยวพักผ่อน จิบกาแฟ และชมวิวทิวทัศน์แม่น้ำโขง โดยเฉพาะกิจกรรมสโลว์บาร์ ณ บ้านขาวริมโขง (White House)</p>
+            <p>วิถีชีวิต: มีการทำเกษตรกรรม อาทิ งาน "กะหล่ำปลีดี...ที่นาสีดา" ซึ่งเป็นผลผลิตที่มีชื่อเสียงของชุมชน</p>
+            <p>บ้านนาสีดาเป็นสถานที่เหมาะสำหรับการพักผ่อน สัมผัสวิถีชีวิตริมฝั่งโขงแบบดั้งเดิม และชมทิวทัศน์ที่สวยงามของประเทศลาว </p>
+        
+        <p>
+            สินค้าของชุมชนริมโขงทุกชิ้น ผลิตจากแรงงานและภูมิปัญญาคนในพื้นที่  
+            สด สะอาด ปลอดภัย และสะท้อนเอกลักษณ์ของท้องถิ่นอย่างแท้จริง
+        </p>
+    </div>
+
+    <!-- สินค้าท้องถิ่น -->
+    <h2 class="section-title">🛍️ สินค้าท้องถิ่นแท้จากชุมชน</h2>
+
+    <div class="products">
+        <div class="product">
+            <img src="img/product1.jpeg">
+            <h3>ข้าวเกรียบปลา</h3>
+            <p>ผลิตจากปลาสดในแม่น้ำโขง ทอดกรอบ หอม อร่อย</p>
+        </div>
+
+        <div class="product">
+            <img src="img/product2.jpeg">
+            <h3>ปลาส้มพื้นบ้าน</h3>
+            <p>หมักแบบดั้งเดิม รสชาติเปรี้ยวกลมกล่อม</p>
+        </div>
+
+        <div class="product">
+            <img src="img/product3.jpeg">
+            <h3>ปลาร้าบอง</h3>
+            <p>สูตรชุมชน รสเข้มข้น เหมาะกับอาหารอีสาน</p>
+        </div>
+
+        <div class="product">
+            <img src="img/product4.jpeg">
+            <h3>ปลายอพื้นบ้าน</h3>
+            <p>เนื้อแน่น ทำสดใหม่จากปลาแม่น้ำโขง</p>
+        </div>
+    </div>
+<!-- สถานที่ท่องเที่ยว -->
+<section class="tourism">
+    <h2 class="section-title">🏞️ สถานที่ท่องเที่ยวชุมชนริมโขง</h2>
+
+    <div class="places">
+
+        <!-- เฮือนกาแฟ -->
+        <div class="place">
+            <img src="img/travel1.jpeg">
+            <h3>เฮือนกาแฟ</h3>
+            <p>
+                แหล่งท่องเที่ยวธรรมชาติริมแม่น้ำโขง  
+                เหมาะสำหรับชมวิว พักผ่อน และถ่ายภาพ
+            </p>
+            <a class="map-btn"
+               href="https://maps.app.goo.gl/wBfaKmxeiiTtn4eB8"
+               target="_blank">
+               📍 ดูแผนที่
+            </a>
+        </div>
+
+        <!-- บ้านขาว -->
+        <div class="place">
+            <img src="img/travel2.jpeg">
+            <h3>บ้านขาวริมโขง</h3>
+            <p>
+                แหล่งรวมของกินพื้นบ้าน  
+                และสินค้าชุมชนริมฝั่งโขงยามเย็น
+            </p>
+            <a class="map-btn"
+               href="https://maps.app.goo.gl/rWuEbWF9qe5AmBNy5"
+               target="_blank">
+               📍 ดูแผนที่
+            </a>
+        </div>
+<!-- ชื่อผู้ใช้ -->
+<div class="user-info">
+    <i class="fa-solid fa-user"></i>
+    <span id="username">ผู้ใช้งาน</span>
+</div>
+
+    </div>
+</section>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT",
+  appId: "YOUR_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+// แสดงชื่อผู้ใช้เมื่อ login
+onAuthStateChanged(auth, (user) => {
+    if (user) {
+        document.getElementById("username").innerText =
+            user.email.split("@")[0]; // ตัดเอาหน้า @
+    } else {
+        document.getElementById("username").innerText = "Guest";
+    }
+});
+</script>
+
+</section>
+
+<footer>
+    <h5>ติดต่อเรา</h5>
+        <p>📍 ริมของ market</p>
+        <p>📞 065-826-6475</p>
+        <p>📧 thippawan311049gmail.com</p>
+</footer>
+
+</body>
+</html>

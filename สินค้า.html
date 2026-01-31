@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ริมโขง Market | สินค้าทั้งหมด</title>
+<script src="https://kit.fontawesome.com/c9f5871d83.js" crossorigin="anonymous"></script>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+body{
+    font-family:'Kanit',sans-serif;
+    background:#FAE9CF;
+}
+
+/* Header */
+header{
+    background:#EEAC59;
+    padding:20px;
+    text-align:center;
+    border-bottom:3px solid #E08532;
+    position:relative;
+}
+header h1{
+    color:#722D0E;
+}
+nav a{
+    margin:0 10px;
+    color:#722D0E;
+    text-decoration:none;
+    font-weight:bold;
+}
+/* ตะกร้ามุมขวาบน */
+    .cart{
+    position:absolute;
+    top:28px;
+    right:30px;
+    font-size:34px;
+    color:#722D0E;
+    text-decoration:none;
+    z-index:1000; /* ⭐ กันโดนทับ */
+}
+.user-info{
+    position:absolute;
+    top:18px;
+    left:30px;
+    font-size:18px;
+    color:#722D0E;
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.user-info i{
+    font-size:20px;
+}
+
+/* Products */
+.container{
+    max-width:1100px;
+    margin:40px auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+    padding:0 20px;
+}
+.product{
+    background:#FFF7EE;
+    border:3px solid #E08532;
+    border-radius:20px;
+    padding:15px;
+    text-align:center;
+    box-shadow:0 5px 10px rgba(0,0,0,0.2);
+}
+.product img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:15px;
+}
+.product h3{
+    color:#722D0E;
+    margin:10px 0;
+}
+.product p{
+    color:#A24817;
+}
+.product button{
+    margin-top:10px;
+    padding:10px 20px;
+    border:none;
+    border-radius:10px;
+    background:#D27C25;
+    color:#fff;
+    cursor:pointer;
+}
+.product button:hover{
+    background:#A45A17;
+}
+</style>
+</head>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+
+<header>
+    <h1>🛍️ สินค้าชุมชนริมโขง</h1>
+    <nav> 
+        <a href="shop.html">หน้าแรก</a> |
+        <a href="products.html">สินค้าทั้งหมด</a>
+
+
+    </nav>
+        <!-- ตะกร้า -->
+        <a href="ตะกร้า.html" class="cart">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span class="cart-count">3</span>
+        
+</a>
+
+</header>
+
+<section class="container">
+
+    <div class="product">
+        <img src="img/product1.jpeg">
+        <h3>ข้าวเกรียบปลา</h3>
+        <p>ราคา 60 บาท</p>
+        <button onclick="add('ข้าวเกรียบปลา',60)">เพิ่มลงตะกร้า</button>
+    </div>
+
+    <div class="product">
+        <img src="img/product2.jpeg">
+        <h3>ปลาส้มพื้นบ้าน</h3>
+        <p>ราคา 120 บาท</p>
+        <button onclick="add('ปลาส้มพื้นบ้าน',120)">เพิ่มลงตะกร้า</button>
+    </div>
+
+    <div class="product">
+        <img src="img/product3.jpeg">
+        <h3>ปลาร้าบอง</h3>
+        <p>ราคา 90 บาท</p>
+        <button onclick="add('ปลาร้าบอง',90)">เพิ่มลงตะกร้า</button>
+    </div>
+
+    <div class="product">
+        <img src="img/product4.jpeg">
+        <h3>ปลายอพื้นบ้าน</h3>
+        <p>ราคา 100 บาท</p>
+        <button onclick="add('ปลายอพื้นบ้าน',100)">เพิ่มลงตะกร้า</button>
+    </div>
+    <!-- ชื่อผู้ใช้ -->
+    <div class="user-info">
+        <i class="fa-solid fa-user"></i>
+        <span id="username">ผู้ใช้งาน</span>
+    </div>
+
+    <div class="product">
+        <img src="img/product5.jpeg">
+        <h3>น้ำพริกปลาร้า</h3>
+        <p>ราคา 70 บาท</p>
+        <button onclick="add('น้ำพริกปลาร้า',70)">เพิ่มลงตะกร้า</button>
+    </div>
+    
+    <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+    const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT.firebaseapp.com",
+    projectId: "YOUR_PROJECT",
+    appId: "YOUR_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    // แสดงชื่อผู้ใช้เมื่อ login
+    onAuthStateChanged(auth, (user) => {
+        if (user) {
+            document.getElementById("username").innerText =
+                user.email.split("@")[0]; // ตัดเอาหน้า @
+        } else {
+            document.getElementById("username").innerText = "Guest";
+        }
+    });
+</script>
+
+</section>
+
+<script>
+function add(name,price){
+    alert("เพิ่ม " + name + " ราคา " + price + " บาท ลงตะกร้าแล้ว!");
+}
+</script>
+
+</body>
+</html>

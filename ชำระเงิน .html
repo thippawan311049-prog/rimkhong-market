@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ริมโขง Market | ชำระเงิน</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+body{
+    font-family:'Kanit',sans-serif;
+    background:#FAE9CF;
+}
+
+/* Header */
+header{
+    background:#EEAC59;
+    padding:20px;
+    text-align:center;
+    border-bottom:3px solid #E08532;
+}
+header h1{
+    color:#722D0E;
+}
+
+/* Container */
+.container{
+    max-width:1000px;
+    margin:40px auto;
+    background:#FFF7EE;
+    border:3px solid #E08532;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 5px 10px rgba(0,0,0,0.2);
+}
+
+/* Table */
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-bottom:25px;
+}
+th,td{
+    padding:12px;
+    text-align:center;
+    border-bottom:1px solid #E08532;
+    color:#722D0E;
+}
+th{
+    background:#EEAC59;
+}
+.cart-img{
+    width:70px;
+    height:70px;
+    object-fit:cover;
+    border-radius:10px;
+    border:2px solid #E08532;
+}
+
+/* Total */
+.total{
+    text-align:right;
+    font-size:20px;
+    margin-bottom:30px;
+    color:#722D0E;
+}
+
+/* Form */
+.form-group{
+    margin-bottom:15px;
+}
+label{
+    display:block;
+    margin-bottom:5px;
+    color:#722D0E;
+}
+input, textarea, select{
+    width:100%;
+    padding:10px;
+    border-radius:10px;
+    border:2px solid #E08532;
+    outline:none;
+    font-size:15px;
+}
+
+/* Payment */
+.payment{
+    margin-top:20px;
+}
+.payment label{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+/* Button */
+.btn{
+    margin-top:25px;
+    width:100%;
+    padding:15px;
+    font-size:18px;
+    border:none;
+    border-radius:15px;
+    background:#D27C25;
+    color:white;
+    cursor:pointer;
+}
+    .user-info{
+    position:absolute;
+    top:18px;
+    left:30px;
+    font-size:18px;
+    color:#722D0E;
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.user-info i{
+    font-size:20px;
+}
+
+.btn:hover{
+    background:#A45A17;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>💳 หน้าชำระเงิน</h1>
+</header>
+
+<section class="container">
+
+    <h2 style="color:#722D0E;margin-bottom:15px;">🛒 รายการสินค้า</h2>
+
+    <table>
+        <tr>
+            <th>รูป</th>
+            <th>สินค้า</th>
+            <th>ราคา</th>
+            <th>จำนวน</th>
+            <th>รวม</th>
+        </tr>
+
+        <tr>
+            <td><img src="img/product1.jpeg" class="cart-img"></td>
+            <td>ข้าวเกรียบปลา</td>
+            <td>60 บาท</td>
+            <td>2</td>
+            <td>120 บาท</td>
+        </tr>
+
+        <tr>
+            <td><img src="img/product2.jpeg" class="cart-img"></td>
+            <td>ปลาส้มพื้นบ้าน</td>
+            <td>120 บาท</td>
+            <td>1</td>
+            <td>120 บาท</td>
+        </tr>
+    </table>
+
+    <div class="total">
+        💰 ยอดรวมทั้งหมด: <strong>240 บาท</strong>
+    </div>
+
+    <h2 style="color:#722D0E;margin-bottom:15px;">📋 ข้อมูลผู้สั่งซื้อ</h2>
+
+    <div class="form-group">
+        <label>ชื่อ-นามสกุล</label>
+        <input type="text" placeholder="กรอกชื่อของคุณ">
+    </div>
+
+    <div class="form-group">
+        <label>เบอร์โทรศัพท์</label>
+        <input type="tel" placeholder="08xxxxxxxx">
+    </div>
+
+    <div class="form-group">
+        <label>ที่อยู่จัดส่ง</label>
+        <textarea rows="3" placeholder="กรอกที่อยู่สำหรับจัดส่ง"></textarea>
+    </div>
+
+    <h2 style="color:#722D0E;margin:20px 0 10px;">💰 วิธีชำระเงิน</h2>
+
+    <div class="payment">
+        <label>
+            <input type="radio" name="pay" checked>
+            โอนเงินผ่านธนาคาร
+        </label>
+        <label>
+            <input type="radio" name="pay">
+            เก็บเงินปลายทาง
+        </label>
+    <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT",
+  appId: "YOUR_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+// แสดงชื่อผู้ใช้เมื่อ login
+onAuthStateChanged(auth, (user) => {
+    if (user) {
+        document.getElementById("username").innerText =
+            user.email.split("@")[0]; // ตัดเอาหน้า @
+    } else {
+        document.getElementById("username").innerText = "Guest";
+    }
+});
+</script>
+
+    </div>
+        <!-- ชื่อผู้ใช้ -->
+        <div class="user-info">
+            <i class="fa-solid fa-user"></i>
+            <span id="username">ผู้ใช้งาน</span>
+        </div>
+
+    <button class="btn" onclick="confirmOrder()">
+        ✅ ยืนยันการสั่งซื้อ
+    </button>
+
+</section>
+
+<script>
+function confirmOrder(){
+    alert("ขอบคุณสำหรับการสั่งซื้อ 😊\nระบบได้รับคำสั่งซื้อเรียบร้อยแล้ว");
+}
+</script>
+
+</body>
+</html>

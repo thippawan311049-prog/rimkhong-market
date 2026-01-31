@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ริมของ market - Home</title>
+    <script src="https://kit.fontawesome.com/c9f5871d83.js" crossorigin="anonymous"></script>
+
+    <style>
+        /* ───────── RESET ───────── */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background: #FAE9CF;
+            
+        }
+
+        /* ───────── HEADER ───────── */
+        /* header */
+        header{
+            background:#EEAC59;
+            padding:7px;     /* ลด = สีขึ้น | เพิ่ม = สีลง */
+            position:relative;   /* ⭐ สำคัญ */
+        }
+
+        /* เมนูกลาง */
+        .nav{
+            display:flex;
+            justify-content:center;
+            gap:20px;
+            border-bottom:3px solid #E08532;
+            margin-top:5px;   /* ← ขยับลง */
+        }
+
+        /* ตะกร้ามุมขวาบน */
+        .cart{
+            position:absolute;
+            top:15px;
+            right:30px;
+            font-size:34px;
+            color:#722D0E;
+            text-decoration:none;
+            z-index:1000; /* ⭐ กันโดนทับ */
+        }
+                .user-info{
+            position:absolute;
+            top:18px;
+            left:30px;
+            font-size:18px;
+            color:#722D0E;
+            font-weight:600;
+            display:flex;
+            align-items:center;
+            gap:8px;
+        }
+
+        .user-info i{
+            font-size:20px;
+        }
+
+        .cart:hover{
+            color:#A24817;
+        }
+
+        /* ตัวเลข */
+        .cart-count{
+            position:absolute;
+            top:-6px;
+            right:-12px;
+            font-size:13px;
+            background:red;
+            color:white;
+            font-size:12px;
+            padding:2px 6px;
+            border-radius:50%;
+        }
+
+
+        .nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            border-bottom: 3px solid #E08532;
+            padding-bottom:22px; /*ขยับเส้น*/
+        }
+
+        .nav a {
+            font-size: 18px;
+            text-decoration: none;
+            color: #722D0E;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav a:hover {
+            color: #A24817;
+        }
+
+        /* ───────── SEARCH ───────── */
+        .search {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+            /*margin-top:25px; /* ← ตัวนี้ ขึ้น-เลขน้อย  ลง-เลขมาก */
+            transform: translateY(0px); /* ลบ = ขึ้น | บวก = ลง */
+        }
+
+        .search input {
+            padding: 8px 15px;
+            width: 230px;   /* ← ความกว้างช่องแชท */
+            border-radius: 20px;
+            border: 2px solid #E08532;
+            background: #FAE9CF;
+            outline: none;
+        }
+
+        .search i {
+            margin-left:8px;        /* ระยะห่างจากช่องค้นหา */
+            transform: translateY(9px); /* ขยับลง */
+            cursor: pointer;
+            color: #A24817;
+            font-size:18px;   /* ← ขนาดไอคอน */
+        }
+
+        /* ───────── HOME SECTION ───────── */
+        .home {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        /* โลโก้แบบข้อความ + เงา */
+        .logo-text {
+            font-size: 60px;
+            font-family: 'Playfair Display', serif;
+            color: #722D0E;
+            margin-bottom: 10px;
+            filter: drop-shadow(0px 3px 6px rgba(70, 40, 20, 0.4));
+        }
+
+        h2 {
+            color: #A24817;
+            margin-bottom: 10px;
+            font-size:22px;
+        }
+
+        h3 {
+            color: #A24817;
+            margin-bottom: 5px;
+            font-size:20px;
+        }
+
+        pre {
+            color: #A24817;
+            margin-bottom: 20px;
+            font-size:18px;
+}
+
+
+        .icon a {
+            font-size: 28px;
+            margin: 0 10px;
+            color: #C6A086;
+        }
+
+        .icon a:hover {
+            color: #722D0E;
+        }
+
+        /* ───────── CONTENT BOXES ───────── */
+        .box-area {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 40px;
+        }
+        .box-link{
+            text-decoration:none;
+            color:inherit;
+            display:block;
+        }
+
+        .box {
+            width: 260px;
+            padding: 20px;
+            background: #FFF7EE;
+            border-radius: 20px;
+            border: 3px solid #E08532;
+            text-align: center;
+            box-shadow: 0 5px 10px rgba(100, 80, 50, 0.2);
+            transition: 0.25s;
+            cursor:pointer;
+        }
+
+        .box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(100, 80, 50, 0.3);
+        }
+
+        .box h4 {
+            margin-bottom: 10px;
+            color: #722D0E;
+        }
+
+        .box p {
+            color: #A24817;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            color: #722D0E;
+        }
+    </style>
+</head>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<body>
+
+<!-- ───────── HEADER ───────── -->
+<header>
+    <nav class="nav"> 
+    <a href="หน้าแรก.html">หน้าแรก</a> |
+    <a href="ชุมชนริมโขง.html">ชุมชนริมโขง</a> |
+    <a href="สินค้า.html">สินค้า</a> |
+    <a href="ตะกร้า.html">ตะกร้า</a> |
+    <a href="ชำระเงิน.html">ชำระเงิน</a>
+</nav>
+
+    </nav>
+
+    <!-- ตะกร้า -->
+        <a href="cart.html" class="cart">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span class="cart-count">3</span>
+        
+</a>
+    <!-- ชื่อผู้ใช้ -->
+    <div class="user-info">
+    <i class="fa-solid fa-user"></i>
+    <span id="username">ผู้ใช้งาน</span>
+    </div>
+
+
+    <div class="search">
+        <input type="text" placeholder="Search...">
+        <a><i class="fa-solid fa-magnifying-glass"></i></a>
+    </div>
+</header>
+
+
+
+<!-- ───────── HOME SECTION ───────── -->
+<section class="home">
+    <div class="content">
+
+        <div class="logo-text">ริมของ Market</div>
+
+        <h2>ตลาดออนไลน์ชุมชนริมฝั่งโขง</h2>
+        <h3>สินค้าท้องถิ่นมีคุณภาพ</h3>
+        <pre>Welcome to our community market</pre>
+
+        <div class="icon">
+            <a href="https://www.instagram.com/"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.facebook.com/"><i class="fa-brands fa-facebook"></i></a>
+            <a href="https://www.twitter.com/"><i class="fa-brands fa-twitter"></i></a>
+        </div>
+
+        <!-- ───────── FEATURE BOXES ───────── -->
+        <div class="box-area">
+
+    <a href="สินค้า.html" class="box-link">
+        <div class="box">
+            <h4>สินค้าแนะนำ</h4>
+            <p>ของดีชุมชนสดใหม่ทุกวัน</p>
+        </div>
+    </a>
+
+    <a href="ชุมชนริมโขง.html" class="box-link">
+        <div class="box">
+            <h4>ชุมชนริมโขง</h4>
+            <p>เรื่องราวและสินค้าจากท้องถิ่นแท้</p>
+        </div>
+    </a>
+
+    <a href="ตะกร้า.html" class="box-link">
+        <div class="box">
+            <h4>สินค้าของคุณ</h4>
+            <p>ส่งรวดเร็ว ปลอดภัย สด</p>
+        </div>
+    </a>
+    <!-- ===== FIREBASE ===== -->
+    <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+    const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT.firebaseapp.com",
+    projectId: "YOUR_PROJECT",
+    appId: "YOUR_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    // แสดงชื่อผู้ใช้เมื่อ login
+    onAuthStateChanged(auth, (user) => {
+        if (user) {
+            document.getElementById("username").innerText =
+             user.email.split("@")[0];
+        } else {
+            document.getElementById("username").innerText = "Guest";
+        }
+    });
+    </script>
+
+</div>
+</section>
+
+<!-- ───────── FOOTER ───────── -->
+<footer>
+     <h5>ติดต่อเรา</h5>
+        <p>📍 ริมของ market</p>
+        <p>📞 065-826-6475</p>
+        <p>📧 thippawan311049gmail.com</p>
+</footer>
+
+</body>
+</html>
+
+

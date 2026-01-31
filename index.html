@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Rimkhong Market | Login</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Kanit,sans-serif;
+    background:#FAE9CF;
+    text-align:center;
+}
+
+/* ===== HEADER ===== */
+.home{
+    margin-top:40px;
+}
+
+.logo-img{
+    width:250px;
+    display:block;
+    margin:0 auto 10px;
+}
+
+.home h1{
+    margin:5px 0;
+    color:#722D0E;
+    font-size:40px;
+}
+
+.home h2{
+    margin:5px 0;
+    color:#A24A12;
+}
+
+.home p{
+    margin:8px 0 25px;
+    color:#A24A12;
+    font-size:15px;
+}
+
+/* ===== LOGIN BOX ===== */
+.box{
+    width:320px;
+    margin:0 auto 60px;
+    padding:25px 20px;
+    background:#FFF7EE;
+    border-radius:15px;
+    border:3px solid #D98A33;
+    box-shadow:0 5px 10px rgba(0,0,0,.15);
+    text-align:left;
+}
+
+.box h2{
+    text-align:center;
+    color:#722D0E;
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:10px 12px;
+    margin-bottom:15px;
+    border-radius:10px;
+    border:2px solid #D98A33;
+    font-size:15px;
+    box-sizing:border-box;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:#EEAC59;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:600;
+    color:#722D0E;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#E09540;
+}
+
+.link{
+    text-align:center;
+    margin-top:12px;
+}
+
+.link a{
+    text-decoration:none;
+    color:#A24A12;
+    font-weight:600;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="home">
+    <img src="img/logo.png" class="logo-img" alt="ริมโขง Market">
+    <h1>ยินดีต้อนรับ</h1>
+    <h2>ริมโขง Market</h2>
+    <p>ตลาดออนไลน์ชุมชนริมฝั่งโขง<br>Welcome to our online community market</p>
+</div>
+
+<!-- ===== LOGIN ===== -->
+<div class="box">
+    <h2>เข้าสู่ระบบ</h2>
+
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+
+    <div class="link">
+        ยังไม่มีบัญชี? <a href="signup.html">สมัครสมาชิก</a>
+    </div>
+</div>
+
+<!-- ===== FIREBASE ===== -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword } 
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT",
+  appId: "YOUR_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+window.login = function(){
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    signInWithEmailAndPassword(auth, email, password)
+    .then(() => {
+        alert("เข้าสู่ระบบสำเร็จ");
+        window.location.href = "home.html";
+    })
+    .catch(() => alert("Email หรือ Password ไม่ถูกต้อง"));
+}
+</script>
+
+</body>
+</html>

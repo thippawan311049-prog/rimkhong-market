@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ริมโขง Market</title>
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+body{
+    font-family:'Kanit',sans-serif;
+    background:#FAE9CF;
+}
+
+/* ===== Header ===== */
+header{
+    background:#EEAC59;
+    padding:20px;
+    text-align:center;
+    border-bottom:3px solid #E08532;
+}
+header h1{
+    color:#722D0E;
+}
+
+/* ===== Product ===== */
+.container{
+    max-width:1000px;
+    margin:40px auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+.product{
+    background:#FFF7EE;
+    border:3px solid #E08532;
+    border-radius:20px;
+    padding:15px;
+    text-align:center;
+}
+.product img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    border-radius:15px;
+}
+.product button{
+    margin-top:10px;
+    padding:10px 20px;
+    border:none;
+    border-radius:10px;
+    background:#D27C25;
+    color:#fff;
+    cursor:pointer;
+}
+
+/* ===== Cart ===== */
+.cart{
+    max-width:1000px;
+    margin:40px auto;
+    background:#FFF7EE;
+    border-radius:20px;
+    border:3px solid #E08532;
+    padding:20px;
+}
+.cart h2{
+    color:#722D0E;
+    text-align:center;
+    margin-bottom:15px;
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+th,td{
+    padding:10px;
+    border-bottom:1px solid #E08532;
+    text-align:center;
+}
+.cart-img{
+    width:60px;
+    height:60px;
+    object-fit:cover;
+    border-radius:8px;
+}
+.qty{
+    width:50px;
+}
+.remove{
+    color:red;
+    cursor:pointer;
+}
+
+/* ===== Summary ===== */
+.summary{
+    margin-top:20px;
+}
+.summary div{
+    display:flex;
+    justify-content:space-between;
+    margin:8px 0;
+}
+.summary strong{
+    font-size:18px;
+}
+.user-info{
+    position:absolute;
+    top:18px;
+    left:30px;
+    font-size:18px;
+    color:#722D0E;
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.user-info i{
+    font-size:20px;
+}
+
+/* ===== Address ===== */
+.address{
+    margin-top:20px;
+}
+.address textarea{
+    width:100%;
+    height:80px;
+    padding:10px;
+    border-radius:10px;
+    border:2px solid #E08532;
+}
+
+/* ===== Buy Button ===== */
+.buy{
+    margin-top:20px;
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:#D27C25;
+    color:#fff;
+    font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🛒 ริมโขง Market</h1>
+    <p>ตลาดออนไลน์ชุมชนริมฝั่งโขง</p>
+</header>
+
+<!-- ===== Products ===== -->
+<section class="container">
+    <div class="product">
+        <img src="img/product1.jpeg">
+        <h3>ข้าวเกรียบปลา</h3>
+        <p>60 บาท</p>
+        <button onclick="addCart('ข้าวเกรียบปลา',60,'img/product1.jpeg')">เพิ่มลงตะกร้า</button>
+    </div>
+
+    <div class="product">
+        <img src="img/product2.jpeg">
+        <h3>ปลาส้มพื้นบ้าน</h3>
+        <p>120 บาท</p>
+        <button onclick="addCart('ปลาส้มพื้นบ้าน',120,'img/product2.jpeg')">เพิ่มลงตะกร้า</button>
+    </div>
+</section>
+
+<!-- ===== Cart ===== -->
+<section class="cart">
+<h2>ตะกร้าสินค้า</h2>
+
+<table>
+<thead>
+<tr>
+    <th>รูป</th>
+    <th>สินค้า</th>
+    <th>ราคา</th>
+    <th>จำนวน</th>
+    <th>รวม</th>
+    <th>ลบ</th>
+</tr>
+</thead>
+<tbody id="cart"></tbody>
+</table>
+
+<!-- Summary -->
+<div class="summary">
+    <div><span>รวมสินค้า</span><span id="subTotal">0</span></div>
+    <div><span>ค่าจัดส่ง</span><span id="shipping">40</span></div>
+    <div><strong>ยอดรวมสุทธิ</strong><strong id="grandTotal">0</strong></div>
+</div>
+<!-- ชื่อผู้ใช้ -->
+<div class="user-info">
+    <i class="fa-solid fa-user"></i>
+    <span id="username">ผู้ใช้งาน</span>
+</div>
+<!-- Address -->
+<div class="address">
+    <h3>ที่อยู่จัดส่ง</h3>
+    <textarea placeholder="กรอกชื่อ ที่อยู่ เบอร์โทร"></textarea>
+</div>
+
+<button class="buy">ยืนยันการสั่งซื้อ</button>
+</section>
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+    const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT.firebaseapp.com",
+    projectId: "YOUR_PROJECT",
+    appId: "YOUR_APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    // แสดงชื่อผู้ใช้เมื่อ login
+    onAuthStateChanged(auth, (user) => {
+        if (user) {
+            document.getElementById("username").innerText =
+                user.email.split("@")[0]; // ตัดเอาหน้า @
+        } else {
+            document.getElementById("username").innerText = "Guest";
+        }
+    });
+</script>
+
+<script>
+let cart = [];
+const shipping = 40;
+
+function addCart(name, price, img){
+    const item = cart.find(p => p.name === name);
+    if(item){
+        item.qty++;
+    }else{
+        cart.push({name, price, img, qty:1});
+    }
+    renderCart();
+}
+
+function renderCart(){
+    const tbody = document.getElementById("cart");
+    tbody.innerHTML = "";
+    let subTotal = 0;
+
+    cart.forEach((item,index)=>{
+        const total = item.price * item.qty;
+        subTotal += total;
+
+        tbody.innerHTML += `
+        <tr>
+            <td><img src="${item.img}" class="cart-img"></td>
+            <td>${item.name}</td>
+            <td>${item.price}</td>
+            <td>
+                <input type="number" class="qty" value="${item.qty}" min="1"
+                onchange="updateQty(${index},this.value)">
+            </td>
+            <td>${total}</td>
+            <td class="remove" onclick="removeItem(${index})">✖</td>
+        </tr>`;
+    });
+
+    document.getElementById("subTotal").innerText = subTotal;
+    document.getElementById("grandTotal").innerText = subTotal + shipping;
+}
+
+function updateQty(index,value){
+    cart[index].qty = parseInt(value);
+    renderCart();
+}
+
+function removeItem(index){
+    cart.splice(index,1);
+    renderCart();
+}
+
+</script>
+
+</body>
+</html>
