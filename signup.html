@@ -113,27 +113,41 @@ import { getAuth, createUserWithEmailAndPassword }
 from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT.firebaseapp.com",
-  projectId: "YOUR_PROJECT",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyCxxxxx",
+  authDomain: "rimkhong-market.firebaseapp.com",
+  projectId: "rimkhong-market",
+  storageBucket: "rimkhong-market.appspot.com",
+  messagingSenderId: "123456789",
+  appId: "1:123456:web:abcdef"
 };
+
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
 window.signup = function(){
-    const email = document.getElementById("email").value;
-    const password = document.getElementById("password").value;
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    // ✅ ตรวจรหัสผ่าน 6–8 ตัว ไม่มีอักษรพิเศษ
+    const passwordPattern = /^[A-Za-z0-9]{6,8}$/;
+
+    if (!passwordPattern.test(password)) {
+        alert("รหัสผ่านต้องเป็นตัวอักษรหรือตัวเลข 6–8 ตัว (ไม่ใช้อักษรพิเศษ)");
+        return;
+    }
 
     createUserWithEmailAndPassword(auth, email, password)
     .then(() => {
-        alert("สมัครสมาชิกสำเร็จ");
+        alert("สมัครสมาชิกสำเร็จ 🎉");
         window.location.href = "index.html";
     })
-    .catch(err => alert(err.message));
+    .catch(err => {
+        alert("สมัครไม่สำเร็จ: " + err.message);
+    });
 }
 </script>
+
 
 </body>
 </html>
